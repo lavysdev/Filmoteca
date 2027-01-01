@@ -38,3 +38,13 @@ He creado un dispositivo virtual Medium Phone con Android 15 (API 35), utilizand
 He ejecutado la aplicación Filmoteca en el emulador y comprobado que se inicia correctamente.
 
 No ha sido necesario instalar HAXM ni modificar su configuración. La prueba la he realizado únicamente en el emulador.
+
+## Ejercicio 6. Añadiendo contenido a la pantalla
+
+He creado la función AboutScreen con Jetpack Compose para mostrar el nombre de la autora, una imagen y tres botones.
+
+He utilizado Column y Row para organizar los componentes y centrar el contenido de la pantalla.
+
+He implementado la función showToast() y la he asociado a los tres botones mediante onClick para mostrar el mensaje "Funcionalidad sin implementar".
+
+He ejecutado la aplicación en el emulador y comprobado que los tres botones funcionan correctamente.
