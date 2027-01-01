@@ -22,3 +22,11 @@ Referencia consultada:
 https://developer.android.com/design/ui/mobile?hl=es-419
 
 La guía oficial de Android Developers recoge recomendaciones sobre accesibilidad, estilos, diseño, componentes y navegación para el diseño de interfaces.
+
+## Ejercicio 4. Creación del proyecto Filmoteca
+
+He creado el proyecto Filmoteca en Android Studio utilizando Kotlin y Jetpack Compose, con un SDK mínimo de API 26 y compilación con API 35.
+
+He ajustado las versiones de las dependencias para conseguir una compilación correcta y he configurado el emulador Android 15 (API 35).
+
+El proyecto lo he registrado mediante Git y lo he publicado en un repositorio público de GitHub.
