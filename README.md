@@ -30,3 +30,11 @@ He creado el proyecto Filmoteca en Android Studio utilizando Kotlin y Jetpack Co
 He ajustado las versiones de las dependencias para conseguir una compilación correcta y he configurado el emulador Android 15 (API 35).
 
 El proyecto lo he registrado mediante Git y lo he publicado en un repositorio público de GitHub.
+
+## Ejercicio 5. Pruebas de la aplicación
+
+He creado un dispositivo virtual Medium Phone con Android 15 (API 35), utilizando una imagen del sistema x86_64.
+
+He ejecutado la aplicación Filmoteca en el emulador y comprobado que se inicia correctamente.
+
+No ha sido necesario instalar HAXM ni modificar su configuración. La prueba la he realizado únicamente en el emulador.
