@@ -48,3 +48,15 @@ He utilizado Column y Row para organizar los componentes y centrar el contenido 
 He implementado la función showToast() y la he asociado a los tres botones mediante onClick para mostrar el mensaje "Funcionalidad sin implementar".
 
 He ejecutado la aplicación en el emulador y comprobado que los tres botones funcionan correctamente.
+
+## Ejercicio 7. Internacionalización
+
+Implemento la internacionalización de la aplicación para que los textos de la pantalla AboutScreen se adapten al idioma del dispositivo.
+
+- defino las cadenas de texto en `res/values/strings.xml`
+- modifico la función `AboutScreen()` para utilizar `stringResource()` en lugar de textos escritos directamente
+- creo la carpeta `res/values-en` con el archivo `strings.xml` y las traducciones al inglés
+- compruebo la compilación correcta del proyecto
+- pruebo la aplicación en el emulador con los idiomas inglés y español, verificando que los textos se muestran correctamente
+
+La aplicación puede mostrar los textos de la interfaz en ambos idiomas sin necesidad de modificar el código Kotlin.

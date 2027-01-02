@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Filmoteca</string>
+    <string name="autor">Created by Lavinia Otelea</string>
+    <string name="imagen_autora">Author\'s image</string>
+    <string name="sitio_web">Visit website</string>
+    <string name="soporte">Get support</string>
+    <string name="volver">Back</string>
+    <string name="sin_implementar">Feature not implemented</string>
+</resources>

@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.modifier.modifierLocalConsumer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
 import com.campusdigitalfp.filmoteca.ui.theme.FilmotecaTheme
@@ -31,7 +32,7 @@ import com.campusdigitalfp.filmoteca.ui.theme.FilmotecaTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        //enableEdgeToEdge()
+        enableEdgeToEdge()
         setContent {
             FilmotecaTheme {
                 AboutScreen()
@@ -43,16 +44,17 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AboutScreen() {
     val context = LocalContext.current
+    val mensaje = stringResource(R.string.sin_implementar)
 
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = "Creada por Lavinia Otelea")
+        Text(text = stringResource(R.string.autor))
         Image(
             painter = painterResource(id = R.drawable.imagen),
-            contentDescription = "Imagen de la autora",
+            contentDescription = stringResource(R.string.imagen_autora),
             modifier = Modifier.size(80.dp)
         )
         Row(
@@ -61,27 +63,27 @@ fun AboutScreen() {
         ) {
             Button(
                 onClick = {
-                    showToast(context, "Funcionalidad sin implementar")
+                    showToast(context, mensaje)
                 }
             ) {
-                Text("Ir al sitio web")
+                Text(stringResource(R.string.sitio_web))
             }
 
             Button(
                 onClick = {
-                    showToast(context, "Funcionalidad sin implementar")
+                    showToast(context, mensaje)
                 }
             ) {
-                Text("Obtener soporte")
+                Text(stringResource(R.string.soporte))
             }
         }
 
         Button(
             onClick = {
-                showToast(context, "Funcionalidad sin implementar")
+                showToast(context, mensaje)
             }
         ) {
-            Text("Volver")
+            Text(stringResource(R.string.volver))
             }
     }
 }
