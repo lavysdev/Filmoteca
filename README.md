@@ -72,3 +72,18 @@ He añadido funcionalidad a los botones de la pantalla AboutScreen mediante inte
 - mantengo el botón "Volver" con el mensaje Toast del ejercicio anterior
 - compilo correctamente el proyecto y realizo pruebas de funcionamiento en el emulador
 
+## Ejercicio 9. Navegación entre pantallas
+
+He implementado la navegación entre las diferentes pantallas de la aplicación Filmoteca utilizando Navigation Compose.
+
+- añado la dependencia `navigation-compose` al proyecto
+- creo las pantallas `FilmListScreen()`, `FilmDataScreen()` y `FilmEditScreen()`, manteniendo la pantalla `AboutScreen()` de los ejercicios anteriores
+- creo la función `FilmotecaNavigation()` utilizando `NavController` y `NavHost` para definir las rutas de navegación
+- establezco `FilmListScreen()` como pantalla principal
+- configuro las transiciones entre las pantallas mediante `navController.navigate()`
+- utilizo `popBackStack()` para regresar a la pantalla anterior desde los botones "Guardar", "Cancelar" y "Volver"
+- implemento `popUpTo()` para regresar a la pantalla principal eliminando las pantallas acumuladas en el historial
+- compruebo la compilación correcta del proyecto y el funcionamiento de las transiciones en el emulador, incluido el comportamiento del botón BACK
+
+
+

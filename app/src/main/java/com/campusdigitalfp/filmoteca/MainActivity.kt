@@ -29,6 +29,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.NavController
 import com.campusdigitalfp.filmoteca.ui.theme.FilmotecaTheme
 
 class MainActivity : ComponentActivity() {
@@ -37,14 +41,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             FilmotecaTheme {
-                AboutScreen()
+                FilmotecaNavigation()
             }
         }
     }
 }
 
 @Composable
-fun AboutScreen() {
+fun AboutScreen(navController: NavController) {
     val context = LocalContext.current
     val mensaje = stringResource(R.string.sin_implementar)
 
@@ -82,7 +86,7 @@ fun AboutScreen() {
 
         Button(
             onClick = {
-                showToast(context, mensaje)
+                navController.popBackStack()
             }
         ) {
             Text(stringResource(R.string.volver))
@@ -108,6 +112,117 @@ fun mandarEmail(context: Context, email: String, asunto: String) {
     }
     context.startActivity(intent)
 }
+
+@Composable
+fun FilmListScreen(navController: NavController) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Button(onClick = {
+            navController.navigate("filmData")
+        }) {
+            Text("Ver película A")
+        }
+
+        Button(onClick = {
+            navController.navigate("filmData")
+        }) {
+            Text("Ver película B")
+        }
+
+        Button(onClick = {
+            navController.navigate("about")
+        }) {
+            Text("Acerca de")
+        }
+    }
+}
+
+@Composable
+fun FilmDataScreen(navController: NavController) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("Datos de la película")
+
+        Button(onClick = {
+            navController.navigate("filmData")
+        }) {
+            Text("Ver película relacionada")
+        }
+
+        Button(onClick = {
+            navController.navigate("filmEdit")
+        }) {
+            Text("Editar película")
+        }
+
+        Button(onClick = {
+            navController.navigate("filmList") {
+                popUpTo("filmList") {
+                    inclusive = false
+                }
+            }
+        }) {
+            Text("Volver a la principal")
+        }
+    }
+}
+
+@Composable
+fun FilmEditScreen(navController: NavController) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("Editando película")
+
+        Button(onClick = {
+            navController.popBackStack()
+        }) {
+            Text("Guardar")
+        }
+
+        Button(onClick = {
+            navController.popBackStack()
+        }) {
+            Text("Cancelar")
+        }
+    }
+}
+
+@Composable
+fun FilmotecaNavigation() {
+    val navController = rememberNavController()
+
+    NavHost(
+        navController = navController,
+        startDestination = "filmList"
+    ) {
+        composable("filmList") {
+            FilmListScreen(navController)
+        }
+
+        composable("filmData") {
+            FilmDataScreen(navController)
+        }
+
+        composable("filmEdit") {
+            FilmEditScreen(navController)
+        }
+
+        composable("about") {
+            AboutScreen(navController)
+        }
+    }
+}
+
+
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
