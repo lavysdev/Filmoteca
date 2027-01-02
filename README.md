@@ -60,3 +60,15 @@ Implemento la internacionalización de la aplicación para que los textos de la 
 - pruebo la aplicación en el emulador con los idiomas inglés y español, verificando que los textos se muestran correctamente
 
 La aplicación puede mostrar los textos de la interfaz en ambos idiomas sin necesidad de modificar el código Kotlin.
+
+## Ejercicio 8. Intents implícitos
+
+He añadido funcionalidad a los botones de la pantalla AboutScreen mediante intents implícitos.
+
+- creo la función `abrirPaginaWeb()`, que utiliza `Intent.ACTION_VIEW` para abrir una página web en el navegador
+- asocio el botón "Ir al sitio web" a esta función, utilizando la dirección https://www.google.es
+- creo la función `mandarEmail()`, que utiliza `Intent.ACTION_SENDTO` para solicitar la apertura de una aplicación de correo electrónico
+- configuro el botón "Obtener soporte" con un destinatario y un asunto definidos en la tarea
+- mantengo el botón "Volver" con el mensaje Toast del ejercicio anterior
+- compilo correctamente el proyecto y realizo pruebas de funcionamiento en el emulador
+
